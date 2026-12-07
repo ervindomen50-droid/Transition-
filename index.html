@@ -1,0 +1,286 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ervin Kent Blue Car Transition</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #020617, #0c2348, #06152e);
+    font-family: Arial, sans-serif;
+}
+
+.scene {
+    width: 100%;
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* TITLE */
+
+.title {
+    position: absolute;
+    top: 55px;
+    width: 100%;
+    text-align: center;
+    color: #38bdf8;
+    font-size: 55px;
+    font-weight: bold;
+    letter-spacing: 10px;
+    text-shadow: 0 0 20px #0284c7;
+    animation: titleShow 2s ease forwards;
+}
+
+.subtitle {
+    color: #dbeafe;
+    font-size: 12px;
+    letter-spacing: 6px;
+    margin-top: 10px;
+}
+
+/* ROAD */
+
+.road {
+    position: absolute;
+    bottom: 100px;
+    width: 100%;
+    height: 5px;
+    background: #38bdf8;
+    box-shadow: 0 0 20px #0284c7;
+}
+
+/* ROAD LIGHTS */
+
+.road::before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    top: 15px;
+    background: repeating-linear-gradient(
+        90deg,
+        #38bdf8 0 50px,
+        transparent 50px 100px
+    );
+    opacity: .6;
+}
+
+/* CAR */
+
+.car {
+    position: absolute;
+    bottom: 105px;
+    left: -450px;
+    width: 420px;
+    height: 180px;
+    animation: drive 7s ease-in-out infinite;
+}
+
+/* CAR BODY */
+
+.car-body {
+    position: absolute;
+    bottom: 35px;
+    width: 100%;
+    height: 85px;
+    background: linear-gradient(
+        135deg,
+        #93c5fd,
+        #2563eb,
+        #0c1e53
+    );
+    border-radius: 60px 100px 25px 25px;
+    border: 3px solid #bfdbfe;
+    box-shadow: 0 0 25px #0284c7;
+}
+
+/* CAR ROOF */
+
+.car-roof {
+    position: absolute;
+    top: 5px;
+    left: 105px;
+    width: 220px;
+    height: 85px;
+    background: linear-gradient(
+        135deg,
+        #60a5fa,
+        #1d4ed8
+    );
+    border: 3px solid #bfdbfe;
+    border-radius: 100px 100px 10px 10px;
+    transform: skewX(-8deg);
+}
+
+/* WINDOW */
+
+.window {
+    position: absolute;
+    top: 15px;
+    left: 125px;
+    width: 185px;
+    height: 65px;
+    background: linear-gradient(135deg, #dbeafe, #172554);
+    border-radius: 80px 80px 5px 5px;
+    border: 3px solid #e0f2fe;
+}
+
+/* WHEELS */
+
+.wheel {
+    position: absolute;
+    bottom: 0;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #111827;
+    border: 8px solid #1e293b;
+    box-shadow: 0 0 0 3px #38bdf8,
+                0 0 20px #0284c7;
+    animation: rotateWheel 1s linear infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.wheel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #93c5fd;
+}
+
+.wheel-left {
+    left: 45px;
+}
+
+.wheel-right {
+    right: 45px;
+}
+
+/* HEADLIGHT */
+
+.light {
+    position: absolute;
+    right: 0;
+    bottom: 75px;
+    width: 20px;
+    height: 18px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 25px #38bdf8;
+}
+
+/* ANIMATIONS */
+
+@keyframes drive {
+    0% {
+        left: -450px;
+    }
+
+    45% {
+        left: calc(50% - 210px);
+    }
+
+    60% {
+        left: calc(50% - 210px);
+    }
+
+    100% {
+        left: 110%;
+    }
+}
+
+@keyframes rotateWheel {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes titleShow {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE */
+
+@media(max-width: 500px) {
+    .car {
+        transform: scale(.8);
+        transform-origin: left bottom;
+    }
+
+    .title {
+        font-size: 32px;
+        letter-spacing: 5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+    <div class="title">
+        ERVIN KENT
+
+        <div class="subtitle">
+            PERSONAL BRAND
+        </div>
+    </div>
+
+    <div class="road"></div>
+
+    <div class="car">
+
+        <div class="car-roof"></div>
+        <div class="window"></div>
+
+        <div class="car-body"></div>
+
+        <!-- LEFT WHEEL -->
+        <div class="wheel wheel-left">
+            <img src="logo.png.jpg" alt="Ervin Kent">
+        </div>
+
+        <!-- RIGHT WHEEL -->
+        <div class="wheel wheel-right">
+            <img src="logo.png.jpg" alt="Ervin Kent">
+        </div>
+
+        <div class="light"></div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
